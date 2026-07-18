@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autonomia — Autonomia que se conquista, dignidade que se preserva</title>
+<meta name="description" content="Plataforma que conecta idosos, pessoas com deficiência e neurodivergentes a especialistas que ensinam autonomia real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAF6EE;
+    --bg-alt: #F1EADA;
+    --ink: #223028;
+    --ink-soft: #4B5A51;
+    --teal: #1C4B43;
+    --teal-dark: #123832;
+    --gold: #C8862B;
+    --gold-dark: #9C6A1F;
+    --coral: #C0563F;
+    --line: #DCD2BC;
+    --white: #FFFFFF;
+    --focus: #1C4B43;
+    --radius: 14px;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Source Sans 3", -apple-system, sans-serif;
+    --step: 1;
+    --base-size: 17px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{ font-size: calc(var(--base-size) * var(--step)); scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    font-size:1rem;
+  }
+
+  h1,h2,h3,h4{ font-family:var(--font-display); color:var(--teal-dark); line-height:1.15; font-weight:600; }
+  h1{ font-size:clamp(2.4rem, 5vw, 3.6rem); font-weight:600; }
+  h2{ font-size:clamp(1.8rem, 3.4vw, 2.5rem); }
+  h3{ font-size:1.3rem; }
+  p{ font-size:1.0625rem; color:var(--ink-soft); }
+
+  a{ color:var(--teal); }
+  img, svg{ max-width:100%; display:block; }
+
+  .skip-link{
+    position:absolute; left:-999px; top:auto;
+    background:var(--teal); color:#fff; padding:12px 20px; border-radius:8px; z-index:200;
+    font-weight:600;
+  }
+  .skip-link:focus{ left:16px; top:16px; }
+
+  :focus-visible{ outline:3px solid var(--focus); outline-offset:3px; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- Header ---------- */
+  header.site-header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(250,246,238,0.96);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1180px; margin:0 auto; gap:16px; flex-wrap:wrap; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:1.4rem; color:var(--teal-dark); text-decoration:none; }
+  .logo-mark{ width:34px; height:34px; flex-shrink:0; }
+  nav.main-nav{ display:flex; gap:22px; flex-wrap:wrap; }
+  nav.main-nav a{ text-decoration:none; color:var(--ink); font-weight:600; font-size:0.98rem; padding:6px 2px; border-bottom:2px solid transparent; }
+  nav.main-nav a:hover{ border-bottom-color:var(--gold); }
+  .header-actions{ display:flex; align-items:center; gap:14px; }
+  .font-controls{ display:flex; align-items:center; gap:4px; border:1.5px solid var(--line); border-radius:999px; padding:4px; background:var(--white); }
+  .font-controls button{
+    width:32px; height:32px; border-radius:999px; border:none; background:transparent;
+    font-weight:700; font-size:0.9rem; cursor:pointer; color:var(--teal-dark);
+  }
+  .font-controls button:hover{ background:var(--bg-alt); }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 22px; border-radius:999px; font-weight:700; text-decoration:none;
+    font-size:1rem; border:2px solid transparent; cursor:pointer; font-family:var(--font-body);
+  }
+  .btn-primary{ background:var(--teal); color:#fff; }
+  .btn-primary:hover{ background:var(--teal-dark); }
+  .btn-gold{ background:var(--gold); color:#2A1B03; }
+  .btn-gold:hover{ background:var(--gold-dark); color:#fff; }
+  .btn-outline{ background:transparent; border-color:var(--teal); color:var(--teal); }
+  .btn-outline:hover{ background:var(--teal); color:#fff; }
+  .btn-small{ padding:9px 16px; font-size:0.92rem; }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:72px 0 60px; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center; }
+  .eyebrow{
+    display:inline-block; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    font-size:0.82rem; color:var(--teal); background:var(--bg-alt); padding:7px 14px; border-radius:999px;
+    margin-bottom:18px; border:1px solid var(--line);
+  }
+  .slogan{ font-family:var(--font-display); font-style:italic; font-weight:500; color:var(--gold-dark); font-size:1.25rem; margin:20px 0 22px; }
+  .hero p.lead{ font-size:1.15rem; max-width:52ch; margin-bottom:30px; }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+  .hero-art{ width:100%; }
+
+  /* ---------- Problema ---------- */
+  .section{ padding:72px 0; }
+  .section-alt{ background:var(--bg-alt); }
+  .section-head{ max-width:64ch; margin-bottom:44px; }
+  .section-head p{ font-size:1.1rem; margin-top:14px; }
+
+  .problem-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+  .problem-card{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:28px; }
+  .problem-card .num{ font-family:var(--font-display); font-size:1rem; font-weight:700; color:var(--gold-dark); margin-bottom:10px; display:block; }
+  .problem-card h3{ margin-bottom:10px; font-size:1.15rem; }
+  .problem-card p{ font-size:0.98rem; }
+
+  /* ---------- Como funciona ---------- */
+  .path{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; position:relative; margin-top:30px;}
+  .path-step{ position:relative; padding:0 20px; text-align:left; }
+  .path-step .dot{
+    width:52px; height:52px; border-radius:50%; background:var(--teal); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:var(--font-display);
+    font-weight:700; font-size:1.3rem; margin-bottom:18px;
+  }
+  .path-line{
+    position:absolute; top:26px; left:calc(16.66% + 26px); right:calc(16.66% + 26px);
+    height:3px; background:repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 18px);
+  }
+  .path-step h3{ font-size:1.15rem; margin-bottom:8px; }
+  .path-step p{ font-size:0.98rem; }
+
+  /* ---------- Para quem ---------- */
+  .who-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .who-card{ background:var(--white); border-radius:var(--radius); border:1px solid var(--line); padding:30px; }
+  .who-icon{ width:52px; height:52px; margin-bottom:16px; }
+  .who-card h3{ margin-bottom:6px; }
+  .who-card ul{ list-style:none; margin-top:14px; display:flex; flex-direction:column; gap:8px; }
+  .who-card li{ font-size:0.95rem; color:var(--ink-soft); padding-left:22px; position:relative; }
+  .who-card li::before{ content:"✓"; position:absolute; left:0; color:var(--teal); font-weight:700; }
+
+  /* ---------- Especialistas / Preply-style browse ---------- */
+  .filter-bar{
+    display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+    background:var(--white); border:1px solid var(--line); border-radius:999px;
+    padding:10px; margin-bottom:32px;
+  }
+  .filter-bar label{ font-weight:600; font-size:0.95rem; padding-left:10px; }
+  .filter-bar select{
+    flex:1; min-width:220px; border:none; background:transparent; font-size:1rem; font-family:var(--font-body);
+    padding:10px 8px; color:var(--ink); font-weight:600; cursor:pointer;
+  }
+  .filter-bar .btn{ flex-shrink:0; }
+
+  .specialist-card{
+    display:grid; grid-template-columns:88px 1fr auto; gap:22px; align-items:start;
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; margin-bottom:18px;
+  }
+  .avatar{
+    width:88px; height:88px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-weight:700; font-size:1.6rem; color:#fff; flex-shrink:0;
+  }
+  .specialist-name-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .specialist-name-row h3{ font-size:1.2rem; }
+  .verified{ color:var(--teal); font-size:0.85rem; font-weight:700; display:inline-flex; align-items:center; gap:4px; background:var(--bg-alt); padding:3px 9px; border-radius:999px; }
+  .specialty-tag{ display:inline-block; background:var(--bg-alt); color:var(--teal-dark); font-size:0.85rem; font-weight:600; padding:4px 12px; border-radius:999px; margin:8px 0 10px; }
+  .specialist-meta{ font-size:0.92rem; color:var(--ink-soft); margin-bottom:8px; }
+  .specialist-bio{ font-size:0.95rem; color:var(--ink-soft); max-width:60ch; }
+  .stats-row{ display:flex; gap:16px; margin-top:10px; flex-wrap:wrap; font-size:0.88rem; color:var(--ink-soft); }
+  .stats-row strong{ color:var(--ink); }
+  .price-col{ text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:10px; min-width:190px; }
+  .price{ font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--teal-dark); }
+  .price span{ font-size:0.85rem; font-weight:400; color:var(--ink-soft); display:block; font-family:var(--font-body); }
+  .price-col .btn{ width:100%; }
+
+  /* ---------- Para especialistas ---------- */
+  .teach-band{
+    background:var(--teal); color:#fff; border-radius:24px; padding:56px; display:grid;
+    grid-template-columns:1.3fr 1fr; gap:40px; align-items:center;
+  }
+  .teach-band h2{ color:#fff; }
+  .teach-band p{ color:#DCEAE5; }
+  .teach-band ul{ list-style:none; margin-top:18px; display:flex; flex-direction:column; gap:10px; }
+  .teach-band li{ padding-left:26px; position:relative; color:#EAF3F0; }
+  .teach-band li::before{ content:"→"; position:absolute; left:0; color:var(--gold); font-weight:700; }
+
+  /* ---------- Formulário ---------- */
+  .form-card{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:40px; max-width:720px; margin:0 auto; }
+  .form-row{ margin-bottom:20px; }
+  .form-row label{ display:block; font-weight:700; margin-bottom:8px; font-size:0.98rem; }
+  .form-row input, .form-row select, .form-row textarea{
+    width:100%; padding:13px 14px; border:1.5px solid var(--line); border-radius:10px;
+    font-family:var(--font-body); font-size:1rem; background:var(--bg); color:var(--ink);
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus{ border-color:var(--teal); }
+  .form-note{ font-size:0.9rem; color:var(--ink-soft); background:var(--bg-alt); padding:14px 16px; border-radius:10px; margin-bottom:22px; border-left:4px solid var(--gold); }
+  fieldset{ border:none; margin-bottom:20px; padding:0; }
+  fieldset legend{ font-weight:700; margin-bottom:10px; font-size:0.98rem; }
+  .radio-group{ display:flex; gap:20px; flex-wrap:wrap; }
+  .radio-group label{ display:flex; align-items:center; gap:8px; font-weight:500; }
+  .radio-group input{ width:auto; }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--teal-dark); color:#DCEAE5; padding:48px 0 28px; margin-top:40px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:36px; margin-bottom:32px; }
+  footer h4{ color:#fff; font-size:1rem; margin-bottom:14px; }
+  footer a{ color:#C7DDD6; text-decoration:none; font-size:0.95rem; display:block; margin-bottom:8px; }
+  footer a:hover{ color:#fff; text-decoration:underline; }
+  .footer-bottom{ border-top:1px solid rgba(255,255,255,0.15); padding-top:20px; font-size:0.88rem; color:#9FBBB2; }
+
+  @media (max-width: 880px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .problem-grid, .who-grid{ grid-template-columns:1fr; }
+    .path{ grid-template-columns:1fr; gap:28px; }
+    .path-line{ display:none; }
+    .teach-band{ grid-template-columns:1fr; padding:36px 26px; }
+    .specialist-card{ grid-template-columns:1fr; text-align:left; }
+    .price-col{ align-items:flex-start; }
+    .footer-grid{ grid-template-columns:1fr; }
+    nav.main-nav{ order:3; width:100%; justify-content:center; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Pular para o conteúdo</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" stroke="#1C4B43" stroke-width="2"/>
+        <path d="M12 24C12 24 15 15 20 15C25 15 28 24 28 24" stroke="#1C4B43" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="20" cy="15" r="3" fill="#C8862B"/>
+      </svg>
+      Autonomia
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#problema">O problema</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#especialistas">Encontrar especialista</a>
+      <a href="#ensinar">Sou especialista</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <div class="font-controls" role="group" aria-label="Ajustar tamanho da fonte">
+        <button type="button" id="font-decrease" aria-label="Diminuir tamanho da fonte">A−</button>
+        <button type="button" id="font-reset" aria-label="Tamanho de fonte padrão">A</button>
+        <button type="button" id="font-increase" aria-label="Aumentar tamanho da fonte">A+</button>
+      </div>
+      <a href="#contato" class="btn btn-primary btn-small">Quero aprender</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Capacitação, não caridade</span>
+        <h1>Autonomia que se conquista, dignidade que se preserva.</h1>
+        <p class="slogan">Não medimos sucesso por quanto cuidado alguém recebe. Medimos por quanta autonomia a pessoa consegue conquistar — ou preservar.</p>
+        <p class="lead">Conectamos idosos, pessoas com deficiência e neurodivergentes a especialistas que ensinam habilidades reais de independência: usar o celular sozinho, se comunicar, se organizar, entrar no mercado de trabalho.</p>
+        <div class="hero-ctas">
+          <a href="#especialistas" class="btn btn-primary">Quero aprender</a>
+          <a href="#ensinar" class="btn btn-outline">Sou especialista, quero ensinar</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 460 420" aria-hidden="true">
+          <circle cx="230" cy="210" r="190" fill="#F1EADA"/>
+          <path d="M90 300 L90 230 L160 230 L160 170 L230 170 L230 110 L300 110 L300 60" stroke="#C8862B" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="90" cy="300" r="10" fill="#1C4B43"/>
+          <circle cx="160" cy="230" r="10" fill="#1C4B43"/>
+          <circle cx="230" cy="170" r="10" fill="#1C4B43"/>
+          <circle cx="300" cy="110" r="10" fill="#1C4B43"/>
+          <circle cx="300" cy="60" r="13" fill="#C0563F"/>
+          <rect x="60" y="330" width="340" height="14" rx="7" fill="#DCD2BC"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="section section-alt" id="problema">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">O problema</span>
+        <h2>O mercado só oferece dois caminhos — e nenhum dos dois desenvolve capacidade real</h2>
+        <p>Hoje, quem precisa de apoio encontra apenas cuidado passivo, quando alguém faz a tarefa pela pessoa, ou inclusão forçada, sem estrutura de verdade. Faltava um caminho para ensinar autonomia.</p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <span class="num">01</span>
+          <h3>A geração sanduíche está sobrecarregada</h3>
+          <p>Adultos de 40 a 60 anos cuidam dos filhos e dos pais idosos ao mesmo tempo, quase sempre sem suporte estruturado para nenhum dos dois lados.</p>
+        </div>
+        <div class="problem-card">
+          <span class="num">02</span>
+          <h3>Capacitismo mesmo com a lei de cotas</h3>
+          <p>Pessoas com deficiência são contratadas para cumprir cotas, mas frequentemente sem função real ou capacitação para exercer o cargo com autonomia.</p>
+        </div>
+        <div class="problem-card">
+          <span class="num">03</span>
+          <h3>Etarismo tecnológico</h3>
+          <p>Profissionais mais velhos enfrentam dificuldade de recolocação, vistos — injustamente — como incapazes de aprender novas tecnologias.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section" id="como-funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Três passos até a autonomia</h2>
+      </div>
+      <div class="path">
+        <div class="path-line" aria-hidden="true"></div>
+        <div class="path-step">
+          <div class="dot">1</div>
+          <h3>Descreva o que precisa aprender</h3>
+          <p>Conte, em poucas palavras, qual habilidade você — ou a pessoa que você cuida — quer conquistar ou preservar.</p>
+        </div>
+        <div class="path-step">
+          <div class="dot">2</div>
+          <h3>Conectamos você ao especialista certo</h3>
+          <p>Nossa equipe faz a ponte manualmente, hoje, para garantir que o match seja realmente adequado à necessidade.</p>
+        </div>
+        <div class="path-step">
+          <div class="dot">3</div>
+          <h3>Acompanhe o progresso</h3>
+          <p>Aulas focadas em resultado prático: cada encontro mede autonomia conquistada, não apenas horas de atendimento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM -->
+  <section class="section section-alt" id="para-quem">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Para quem é</span>
+        <h2>Feito para três públicos, com o mesmo objetivo</h2>
+      </div>
+      <div class="who-grid">
+        <div class="who-card">
+          <svg class="who-icon" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#F1EADA" stroke="#1C4B43" stroke-width="1.5"/><circle cx="26" cy="18" r="7" fill="#1C4B43"/><path d="M12 40c0-8 6-13 14-13s14 5 14 13" fill="none" stroke="#1C4B43" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <h3>Idosos</h3>
+          <p>Independência no dia a dia digital e cognitivo.</p>
+          <ul>
+            <li>Usar celular, internet e apps bancários sozinho</li>
+            <li>Estimulação cognitiva para Alzheimer inicial/moderado</li>
+            <li>Requalificação tecnológica para seguir trabalhando</li>
+          </ul>
+        </div>
+        <div class="who-card">
+          <svg class="who-icon" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#F1EADA" stroke="#1C4B43" stroke-width="1.5"/><circle cx="26" cy="17" r="6" fill="#1C4B43"/><path d="M17 40l4-14h10l4 14M21 26l-6 6M31 26l6 6" stroke="#1C4B43" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+          <h3>Pessoas com deficiência</h3>
+          <p>Ferramentas e habilidades para autonomia real.</p>
+          <ul>
+            <li>Tecnologia assistiva: uso de leitor de tela</li>
+            <li>Libras para famílias de pessoas surdas</li>
+            <li>Capacitação técnica para o mercado de trabalho</li>
+          </ul>
+        </div>
+        <div class="who-card">
+          <svg class="who-icon" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#F1EADA" stroke="#1C4B43" stroke-width="1.5"/><path d="M16 32c2-10 8-16 10-16s8 6 10 16" stroke="#1C4B43" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="18" cy="34" r="2.5" fill="#C8862B"/><circle cx="26" cy="36" r="2.5" fill="#C8862B"/><circle cx="34" cy="34" r="2.5" fill="#C8862B"/></svg>
+          <h3>Neurodivergentes</h3>
+          <p>Rotina, foco e habilidades sociais estruturadas.</p>
+          <ul>
+            <li>Funções executivas: rotina, foco e organização para TDAH</li>
+            <li>Habilidade social estruturada para pessoas autistas</li>
+            <li>Planejamento de estudo e trabalho sob medida</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPECIALISTAS - BROWSE (Preply style) -->
+  <section class="section" id="especialistas">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Encontrar especialista</span>
+        <h2>Especialistas prontos para ensinar autonomia</h2>
+        <p>Todos os perfis passam por avaliação da nossa equipe antes de entrar na plataforma. O agendamento ainda é feito manualmente por nós, para garantir o match certo.</p>
+      </div>
+
+      <form class="filter-bar" id="filter-form">
+        <label for="filter-category">O que você quer aprender</label>
+        <select id="filter-category" name="categoria">
+          <option value="todos">Todas as categorias</option>
+          <option value="tecnologia-idosos">Tecnologia para idosos</option>
+          <option value="tecnologia-assistiva">Tecnologia assistiva</option>
+          <option value="libras">Libras</option>
+          <option value="funcoes-executivas">Funções executivas (TDAH)</option>
+          <option value="habilidade-social">Habilidade social (autismo)</option>
+          <option value="estimulacao-cognitiva">Estimulação cognitiva</option>
+          <option value="mercado-trabalho">Capacitação para o mercado de trabalho</option>
+        </select>
+        <button type="submit" class="btn btn-gold">Buscar</button>
+      </form>
+
+      <div id="specialist-list" aria-live="polite">
+
+        <article class="specialist-card" data-category="tecnologia-idosos">
+          <div class="avatar" style="background:#1C4B43;">MS</div>
+          <div>
+            <div class="specialist-name-row">
+              <h3>Marisa S.</h3>
+              <span class="verified">✓ Verificada</span>
+            </div>
+            <span class="specialty-tag">Tecnologia para idosos</span>
+            <p class="specialist-meta">Ensina celular, WhatsApp e apps bancários — no ritmo do aluno</p>
+            <p class="specialist-bio">Ex-professora de informática, especializada em ensinar tecnologia para quem está começando do zero, com paciência e sem jargão.</p>
+            <div class="stats-row">
+              <span><strong>4.9</strong> ★ (61 avaliações)</span>
+              <span><strong>140</strong> alunos</span>
+              <span><strong>410</strong> aulas dadas</span>
+            </div>
+          </div>
+          <div class="price-col">
+            <div class="price">R$ 45 <span>aula de 50 minutos</span></div>
+            <a href="#contato" class="btn btn-gold btn-small">Agendar aula gratuita</a>
+            <a href="#contato" class="btn btn-outline btn-small">Enviar mensagem</a>
+          </div>
+        </article>
+
+        <article class="specialist-card" data-category="tecnologia-assistiva">
+          <div class="avatar" style="background:#C0563F;">RB</div>
+          <div>
+            <div class="specialist-name-row">
+              <h3>Rafael B.</h3>
+              <span class="verified">✓ Verificado</span>
+            </div>
+            <span class="specialty-tag">Tecnologia assistiva</span>
+            <p class="specialist-meta">Leitor de tela (NVDA/VoiceOver) para pessoas com deficiência visual</p>
+            <p class="specialist-bio">Pessoa com baixa visão, ensina tecnologia assistiva a partir da própria experiência de uso diário.</p>
+            <div class="stats-row">
+              <span><strong>5.0</strong> ★ (28 avaliações)</span>
+              <span><strong>52</strong> alunos</span>
+              <span><strong>180</strong> aulas dadas</span>
+            </div>
+          </div>
+          <div class="price-col">
+            <div class="price">R$ 60 <span>aula de 50 minutos</span></div>
+            <a href="#contato" class="btn btn-gold btn-small">Agendar aula gratuita</a>
+            <a href="#contato" class="btn btn-outline btn-small">Enviar mensagem</a>
+          </div>
+        </article>
+
+        <article class="specialist-card" data-category="libras">
+          <div class="avatar" style="background:#C8862B;">JT</div>
+          <div>
+            <div class="specialist-name-row">
+              <h3>Juliana T.</h3>
+              <span class="verified">✓ Verificada</span>
+            </div>
+            <span class="specialty-tag">Libras para famílias</span>
+            <p class="specialist-meta">Aulas de Libras voltadas a famílias de pessoas surdas</p>
+            <p class="specialist-bio">Intérprete de Libras há 9 anos, com turmas específicas para pais, irmãos e cuidadores de pessoas surdas.</p>
+            <div class="stats-row">
+              <span><strong>4.8</strong> ★ (44 avaliações)</span>
+              <span><strong>96</strong> alunos</span>
+              <span><strong>320</strong> aulas dadas</span>
+            </div>
+          </div>
+          <div class="price-col">
+            <div class="price">R$ 50 <span>aula de 50 minutos</span></div>
+            <a href="#contato" class="btn btn-gold btn-small">Agendar aula gratuita</a>
+            <a href="#contato" class="btn btn-outline btn-small">Enviar mensagem</a>
+          </div>
+        </article>
+
+        <article class="specialist-card" data-category="funcoes-executivas">
+          <div class="avatar" style="background:#1C4B43;">PD</div>
+          <div>
+            <div class="specialist-name-row">
+              <h3>Pedro D.</h3>
+              <span class="verified">✓ Verificado</span>
+            </div>
+            <span class="specialty-tag">Funções executivas · TDAH</span>
+            <p class="specialist-meta">Rotina, foco e organização para adolescentes e adultos com TDAH</p>
+            <p class="specialist-bio">Psicopedagogo com foco em estratégias práticas de organização — sem fórmulas prontas, sempre adaptadas à rotina de cada aluno.</p>
+            <div class="stats-row">
+              <span><strong>4.9</strong> ★ (37 avaliações)</span>
+              <span><strong>70</strong> alunos</span>
+              <span><strong>260</strong> aulas dadas</span>
+            </div>
+          </div>
+          <div class="price-col">
+            <div class="price">R$ 65 <span>aula de 50 minutos</span></div>
+            <a href="#contato" class="btn btn-gold btn-small">Agendar aula gratuita</a>
+            <a href="#contato" class="btn btn-outline btn-small">Enviar mensagem</a>
+          </div>
+        </article>
+
+        <article class="specialist-card" data-category="habilidade-social">
+          <div class="avatar" style="background:#C0563F;">LA</div>
+          <div>
+            <div class="specialist-name-row">
+              <h3>Luana A.</h3>
+              <span class="verified">✓ Verificada</span>
+            </div>
+            <span class="specialty-tag">Habilidade social · Autismo</span>
+            <p class="specialist-meta">Habilidade social estruturada para crianças, adolescentes e adultos autistas</p>
+            <p class="specialist-bio">Terapeuta ocupacional, trabalha com roteiros práticos de interação social, respeitando o ritmo de cada pessoa.</p>
+            <div class="stats-row">
+              <span><strong>5.0</strong> ★ (19 avaliações)</span>
+              <span><strong>33</strong> alunos</span>
+              <span><strong>150</strong> aulas dadas</span>
+            </div>
+          </div>
+          <div class="price-col">
+            <div class="price">R$ 70 <span>aula de 50 minutos</span></div>
+            <a href="#contato" class="btn btn-gold btn-small">Agendar aula gratuita</a>
+            <a href="#contato" class="btn btn-outline btn-small">Enviar mensagem</a>
+          </div>
+        </article>
+
+        <article class="specialist-card" data-category="estimulacao-cognitiva">
+          <div class="avatar" style="background:#C8862B;">HN</div>
+          <div>
+            <div class="specialist-name-row">
+              <h3>Helena N.</h3>
+              <span class="verified">✓ Verificada</span>
+            </div>
+            <span class="specialty-tag">Estimulação cognitiva</span>
+            <p class="specialist-meta">Terapia ocupacional para Alzheimer inicial e moderado</p>
+            <p class="specialist-bio">Especialista em preservar habilidades já conquistadas, com atividades simples que a família pode continuar em casa.</p>
+            <div class="stats-row">
+              <span><strong>4.9</strong> ★ (52 avaliações)</span>
+              <span><strong>88</strong> alunos</span>
+              <span><strong>390</strong> aulas dadas</span>
+            </div>
+          </div>
+          <div class="price-col">
+            <div class="price">R$ 68 <span>aula de 50 minutos</span></div>
+            <a href="#contato" class="btn btn-gold btn-small">Agendar aula gratuita</a>
+            <a href="#contato" class="btn btn-outline btn-small">Enviar mensagem</a>
+          </div>
+        </article>
+
+        <article class="specialist-card" data-category="mercado-trabalho">
+          <div class="avatar" style="background:#1C4B43;">FC</div>
+          <div>
+            <div class="specialist-name-row">
+              <h3>Fábio C.</h3>
+              <span class="verified">✓ Verificado</span>
+            </div>
+            <span class="specialty-tag">Capacitação para o mercado de trabalho</span>
+            <p class="specialist-meta">Preparação técnica de PCD para vagas reais, além da cota</p>
+            <p class="specialist-bio">Consultor de RH inclusivo, ensina habilidades técnicas específicas para a função — não apenas "preparação para entrevista".</p>
+            <div class="stats-row">
+              <span><strong>4.7</strong> ★ (21 avaliações)</span>
+              <span><strong>40</strong> alunos</span>
+              <span><strong>130</strong> aulas dadas</span>
+            </div>
+          </div>
+          <div class="price-col">
+            <div class="price">R$ 75 <span>aula de 50 minutos</span></div>
+            <a href="#contato" class="btn btn-gold btn-small">Agendar aula gratuita</a>
+            <a href="#contato" class="btn btn-outline btn-small">Enviar mensagem</a>
+          </div>
+        </article>
+
+      </div>
+      <p id="no-results" hidden style="text-align:center; padding:30px; color:var(--ink-soft);">Nenhum especialista encontrado nessa categoria ainda. Deixe seu contato abaixo que avisamos assim que tivermos uma vaga.</p>
+    </div>
+  </section>
+
+  <!-- PARA ESPECIALISTAS -->
+  <section class="section section-alt" id="ensinar">
+    <div class="wrap">
+      <div class="teach-band">
+        <div>
+          <span class="eyebrow" style="background:rgba(255,255,255,0.12); color:#EAF3F0; border-color:rgba(255,255,255,0.2);">Para especialistas</span>
+          <h2>Você ensina uma habilidade que devolve autonomia a alguém?</h2>
+          <p>Cadastre-se para ensinar na Autonomia. Buscamos professores de tecnologia, terapeutas ocupacionais, intérpretes de Libras, psicopedagogos e consultores de inclusão.</p>
+          <ul>
+            <li>Você define seus horários e sua especialidade</li>
+            <li>Alunos já chegam com uma necessidade clara</li>
+            <li>Nossa equipe faz a triagem e o match manualmente</li>
+          </ul>
+        </div>
+        <div>
+          <a href="#contato" class="btn btn-gold" style="width:100%;">Quero me cadastrar como especialista</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO -->
+  <section class="section" id="contato">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center; margin-left:auto; margin-right:auto;">
+        <span class="eyebrow">Fale com a gente</span>
+        <h2>Conte o que você precisa</h2>
+      </div>
+      <div class="form-card">
+        <div class="form-note">Por enquanto, o match entre família e especialista é feito manualmente pela nossa equipe. Em breve entraremos em contato para conectar você ao especialista ideal.</div>
+        <form id="contact-form" novalidate>
+          <fieldset>
+            <legend>Eu sou...</legend>
+            <div class="radio-group">
+              <label><input type="radio" name="perfil" value="aluno" checked> Quero aprender</label>
+              <label><input type="radio" name="perfil" value="especialista"> Sou especialista, quero ensinar</label>
+            </div>
+          </fieldset>
+          <div class="form-row">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" required>
+          </div>
+          <div class="form-row">
+            <label for="objetivo">O que você quer aprender (ou o que ensina)</label>
+            <textarea id="objetivo" name="objetivo" rows="4" required></textarea>
+          </div>
+          <div class="form-row">
+            <label for="telefone">Telefone (WhatsApp)</label>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel">
+          </div>
+          <div class="form-row">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Enviar</button>
+          <p id="form-success" role="status" style="margin-top:16px; color:var(--teal); font-weight:600;" hidden>Obrigado! Recebemos seu contato e falaremos com você em breve.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo" style="color:#fff;">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" stroke="#EAF3F0" stroke-width="2"/>
+            <path d="M12 24C12 24 15 15 20 15C25 15 28 24 28 24" stroke="#EAF3F0" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="20" cy="15" r="3" fill="#C8862B"/>
+          </svg>
+          Autonomia
+        </a>
+        <p style="color:#B7CFC7; margin-top:14px; max-width:36ch; font-size:0.95rem;">Autonomia que se conquista, dignidade que se preserva.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="#problema">O problema</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#especialistas">Encontrar especialista</a>
+        <a href="#ensinar">Sou especialista</a>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="mailto:contato@autonomia.com.br">contato@autonomia.com.br</a>
+        <a href="tel:+5531900000000">(31) 90000-0000</a>
+        <a href="#top">Contagem, MG</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Autonomia. Todos os direitos reservados.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Font size controls
+  (function(){
+    var root = document.documentElement;
+    var step = 1;
+    var min = 0.85, max = 1.35, inc = 0.1;
+    function apply(){ root.style.setProperty('--step', step.toFixed(2)); }
+    document.getElementById('font-increase').addEventListener('click', function(){
+      step = Math.min(max, step + inc); apply();
+    });
+    document.getElementById('font-decrease').addEventListener('click', function(){
+      step = Math.max(min, step - inc); apply();
+    });
+    document.getElementById('font-reset').addEventListener('click', function(){
+      step = 1; apply();
+    });
+  })();
+
+  // Specialist filter
+  (function(){
+    var form = document.getElementById('filter-form');
+    var select = document.getElementById('filter-category');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.specialist-card'));
+    var noResults = document.getElementById('no-results');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var val = select.value;
+      var visibleCount = 0;
+      cards.forEach(function(card){
+        var match = (val === 'todos') || (card.getAttribute('data-category') === val);
+        card.hidden = !match;
+        if(match) visibleCount++;
+      });
+      noResults.hidden = visibleCount !== 0;
+    });
+  })();
+
+  // Contact form (no backend yet — just confirms receipt)
+  document.getElementById('contact-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('form-success').hidden = false;
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
